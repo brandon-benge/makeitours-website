@@ -17,7 +17,7 @@ test('hosted.html is generated from the shared wording', () => {
 });
 
 test('every feature has its own section anchor and planned ones say coming soon', () => {
-  assert.equal(content.features.length, 22);
+  assert.equal(content.features.length, 23);
   for (const feature of content.features) {
     const start = page.indexOf(`id="${feature.id}"`);
     assert.ok(start > 0, `missing #${feature.id}`);
@@ -64,4 +64,12 @@ test('home, Getting Started and every footer link to the Hosted page', () => {
 
 test('the Mac installer points to the Hosted page when it finishes', () => {
   assert.match(read('install-mac.sh'), /https:\/\/bengesoftwarellc\.com\/makeitours-website\/hosted\.html/);
+});
+
+// makeitours-data-plane#774: the monthly storage fee is stated on the plans and support pages.
+test('the Hosted storage fee is stated where prices are', () => {
+  assert.match(page, /1 MPU a month for each Hosted project/);
+  assert.match(page, /subscribers included/);
+  assert.match(page, /comes out first from the next MPUs you add/);
+  assert.match(read('support.html'), /Why storage costs MPUs/);
 });
