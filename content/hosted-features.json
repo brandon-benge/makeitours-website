@@ -55,6 +55,27 @@
       }
     },
     {
+      "id": "snapshots",
+      "title": "Show the part you mean",
+      "status": "available",
+      "banner": true,
+      "byoi": {
+        "headline": "Show the part you mean.",
+        "body": "Add a framed view to your message. Hosted reads every view for you."
+      },
+      "hosted": {
+        "headline": "Show the part you mean.",
+        "body": "Add a framed view and a caption to your message."
+      },
+      "explanation": {
+        "gain": "The assistant sees exactly what you framed, from where you were looking, and changes that part.",
+        "howTo": "Frame the model, choose Capture view, then Add this view to your message. Add a short caption, add more views if you like, and send.",
+        "vsByoi": "BYOI can add views too, but your own AI model has to read the pictures. Hosted reads every view at each step: planning, building and review.",
+        "availability": "Included with Hosted on Mac and iPhone.",
+        "limits": "Each message holds a limited number of views. Views show what was on screen and are deleted soon after the request finishes."
+      }
+    },
+    {
       "id": "elements",
       "title": "Individual elements",
       "status": "available",
