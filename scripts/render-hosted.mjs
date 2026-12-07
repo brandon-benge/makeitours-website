@@ -87,6 +87,8 @@ ${plans.map(row).join('\n')}
     <li><strong>Pro subscribers get ${bonusPercent}% bonus MPU</strong> on every pack they buy.</li>
     <li><strong>Subscription MPUs are used first and expire when your subscription renews.</strong> Unused Pro MPUs do not roll over.</li>
     <li><strong>Pack MPUs never expire,</strong> including bonus MPUs, and stay yours if you cancel Pro.</li>
+    <li><strong>Storage: 1 MPU a month for each Hosted project</strong> (about half a cent), subscribers included. Each project is charged on the day of the month it was created, starting one month after you create it, and its charge appears in your MPU history. Three projects cost 3 MPU a month. To stop a project's charge, delete it, or export it to your own GitHub and delete it from Hosted. Bring Your Own Infra projects are never charged.</li>
+    <li><strong>If your balance can't cover storage,</strong> it stops at zero and the rest is owed. What's owed comes out first from the next MPUs you add.</li>
     <li>There is no free trial.</li>
     <li>Your usage limits per request and per day still apply.</li>
   </ul>
