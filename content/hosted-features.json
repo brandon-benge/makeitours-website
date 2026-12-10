@@ -34,6 +34,27 @@
       }
     },
     {
+      "id": "plan-first",
+      "title": "Plan it with Sawyer first",
+      "status": "available",
+      "banner": true,
+      "byoi": {
+        "headline": "Plan it first.",
+        "body": "Talk a change through with Sawyer on Hosted, then build it in one step."
+      },
+      "hosted": {
+        "headline": "Plan it first.",
+        "body": "Agree on the steps with Sawyer, then submit the plan to build."
+      },
+      "explanation": {
+        "gain": "You see the steps Sawyer will take, and what stays the same, before anything in your model changes.",
+        "howTo": "Leave Plan first ticked and describe your change. Reply to adjust the plan as often as you like, then choose Submit plan. Untick Plan first to send a change straight to build.",
+        "vsByoi": "BYOI sends each message straight to your own AI. Hosted can talk the change through with you first and builds only the plan you submit.",
+        "availability": "Included with Hosted on Mac and iPhone. On by default; your choice is remembered per project.",
+        "limits": "Each planning reply uses MPUs at its real cost. While a plan is open, other changes to the project wait until you submit or discard it."
+      }
+    },
+    {
       "id": "perspective",
       "title": "Your perspective",
       "status": "available",
@@ -73,6 +94,27 @@
         "vsByoi": "BYOI can add views too, but your own AI model has to read the pictures. Hosted reads every view at each step: planning, building and review.",
         "availability": "Included with Hosted on Mac and iPhone.",
         "limits": "Each message holds a limited number of views. Views show what was on screen and are deleted soon after the request finishes."
+      }
+    },
+    {
+      "id": "compass",
+      "title": "Point north",
+      "status": "available",
+      "banner": true,
+      "byoi": {
+        "headline": "Point north once.",
+        "body": "Set north on your model, and your own AI reads east and west the way you mean them."
+      },
+      "hosted": {
+        "headline": "Point north once.",
+        "body": "Set north on your model. Everyone on the project and Sawyer use the same north."
+      },
+      "explanation": {
+        "gain": "Say east or west in a request and Sawyer changes the side you mean.",
+        "howTo": "Open the model, tap Compass, then drag the red N on the dial to where north is.",
+        "vsByoi": "BYOI keeps north on your device and tells your own AI. Hosted shares one north with everyone on the project, and Sawyer uses it at every step.",
+        "availability": "Included with Hosted on Mac and iPhone.",
+        "limits": "Owners and editors can move north; viewers see it. If north isn't set, Sawyer asks which side you mean."
       }
     },
     {
