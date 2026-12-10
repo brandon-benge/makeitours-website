@@ -34,6 +34,27 @@
       }
     },
     {
+      "id": "plan-first",
+      "title": "Plan it with Sawyer first",
+      "status": "available",
+      "banner": true,
+      "byoi": {
+        "headline": "Plan it first.",
+        "body": "Talk a change through with Sawyer on Hosted, then build it in one step."
+      },
+      "hosted": {
+        "headline": "Plan it first.",
+        "body": "Agree on the steps with Sawyer, then submit the plan to build."
+      },
+      "explanation": {
+        "gain": "You see the steps Sawyer will take, and what stays the same, before anything in your model changes.",
+        "howTo": "Leave Plan first ticked and describe your change. Reply to adjust the plan as often as you like, then choose Submit plan. Untick Plan first to send a change straight to build.",
+        "vsByoi": "BYOI sends each message straight to your own AI. Hosted can talk the change through with you first and builds only the plan you submit.",
+        "availability": "Included with Hosted on Mac and iPhone. On by default; your choice is remembered per project.",
+        "limits": "Each planning reply uses MPUs at its real cost. While a plan is open, other changes to the project wait until you submit or discard it."
+      }
+    },
+    {
       "id": "perspective",
       "title": "Your perspective",
       "status": "available",
