@@ -99,6 +99,10 @@ export function storeUrl(api, path, params = {}) {
   return url.toString();
 }
 
+/** What an empty live list says: no match for a search, or nothing listed yet. */
+export const NO_MATCH_TEXT = 'No projects or parts match that search.';
+export const NO_LISTINGS_TEXT = 'No shared projects yet. Projects appear here when their makers turn on design sharing in Hosted.';
+
 /** The short message for a failed read: busy when rate limited, otherwise unavailable. */
 export const unavailableText = (status) => status === 429
   ? 'The store is busy right now. Try again in an hour.'
@@ -194,7 +198,10 @@ export function startLive(doc, list, fetchImpl = globalThis.fetch?.bind(globalTh
     shown += body.projects.length;
     next = query ? null : body.next ?? null;
     if (more) more.hidden = !next;
-    if (empty) empty.hidden = shown > 0;
+    if (empty) {
+      empty.hidden = shown > 0;
+      empty.textContent = query ? NO_MATCH_TEXT : NO_LISTINGS_TEXT;
+    }
     if (count) count.textContent = query
       ? `${shown} ${shown === 1 ? 'project matches' : 'projects match'}, best match first.`
       : `${shown}${next ? '+' : ''} ${shown === 1 ? 'project' : 'projects'}, oldest listing first.`;

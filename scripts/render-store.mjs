@@ -1,8 +1,8 @@
 // makeitours-website#40 (makeitours#199): renders store.html, the Hosted store preview, from
 // content/store-sample.json. Phase 2 (#41): with `live` in content/store.json the page instead
 // loads the live Hosted store from its API in the browser (assets/store.js).
-// `--check` fails when store.html is out of date. `--live` renders the live page to stdout,
-// for checks only; it never writes store.html.
+// `--check` fails when store.html is out of date. `--live` and `--sample` render the live or
+// sample page to stdout, for checks only; they never write store.html.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ import { MAX_REPORT_NOTE, REPORT_REASONS } from '../assets/store.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const store = JSON.parse(readFileSync(join(root, 'content', 'store-sample.json'), 'utf8'));
 const config = JSON.parse(readFileSync(join(root, 'content', 'store.json'), 'utf8'));
-const live = config.live === true || process.argv.includes('--live');
+const live = process.argv.includes('--sample') ? false : config.live === true || process.argv.includes('--live');
 if (!/^https:\/\/[a-z0-9.-]+$/.test(config.api)) throw new Error('content/store.json api must be an https origin');
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export const PAGE_SIZE = 50;
@@ -172,7 +172,7 @@ ${live ? reportDialog : ''}
 `;
 
 const file = join(root, 'store.html');
-if (process.argv.includes('--live')) {
+if (process.argv.includes('--live') || process.argv.includes('--sample')) {
   process.stdout.write(html);
 } else if (process.argv.includes('--check')) {
   if (readFileSync(file, 'utf8') !== html) {
