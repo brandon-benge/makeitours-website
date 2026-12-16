@@ -53,6 +53,12 @@
       <div class="store-dialog-actions"><button type="submit" class="btn" value="send">Send report</button><button type="submit" class="btn secondary" value="cancel" formnovalidate>Cancel</button></div>
     </form>
   </dialog>
+  <dialog id="store-viewer-dialog" aria-labelledby="store-viewer-title">
+    <form method="dialog" class="store-viewer-head"><h3 id="store-viewer-title">Project</h3><button type="submit" class="btn secondary">Close</button></form>
+    <p class="muted">Untick what you don't want; it leaves the view. Each part comes whole, with everything it is built from. Then choose Use these parts.</p>
+    <iframe id="store-viewer-frame" title="Project in 3D" src="about:blank"></iframe>
+    <div id="store-viewer-picked" class="store-viewer-picked" role="status" aria-live="polite" hidden></div>
+  </dialog>
 
   <h2 id="in-the-app">Adding a part in the app</h2>
   <p>How a copied reference becomes part of your design.</p>

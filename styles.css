@@ -636,3 +636,14 @@ table.compare tbody th { white-space: nowrap; }
 #store-report-dialog select, #store-report-dialog textarea { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg, var(--surface)); color: var(--text); width: 100%; box-sizing: border-box; }
 .store-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .store-dialog-actions button { font-family: inherit; cursor: pointer; }
+
+/* makeitours#253: the store's 3D viewer panel. */
+#store-viewer-dialog { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); padding: 16px; width: min(1100px, calc(100vw - 24px)); height: min(820px, calc(100vh - 24px)); box-sizing: border-box; }
+#store-viewer-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; }
+#store-viewer-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+#store-viewer-dialog p { margin: 0; }
+.store-viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.store-viewer-head h3 { margin: 0; }
+#store-viewer-frame { width: 100%; height: 100%; border: 1px solid var(--border); border-radius: 10px; background: #eef2f4; }
+.store-viewer-picked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.store-viewer-picked p { flex-basis: 100%; }

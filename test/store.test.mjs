@@ -71,7 +71,7 @@ test('pages hold 50 projects', () => {
 });
 
 // makeitours-website#41: the live store.
-import { esc, partsHtml, projectHtml, reportText, startLive, storeUrl, unavailableText, NO_LISTINGS_TEXT, NO_MATCH_TEXT, REPORT_REASONS } from '../assets/store.js';
+import { esc, partsHtml, projectHtml, reportText, sectionSlug, selectionReference, startLive, storeUrl, unavailableText, viewerUrl, viewerFailureText, NO_LISTINGS_TEXT, NO_MATCH_TEXT, REPORT_REASONS } from '../assets/store.js';
 
 const liveProject = {
   id: 'f'.repeat(32), creator_id: 'c'.repeat(32), name: 'Back <Yard>', creator: 'A MakeItOurs maker', listed_at: '2026-11-17T10:00:00.000Z',
@@ -172,4 +172,38 @@ test('privacy and Hosted copy explain store listings, removal and copies', () =>
   assert.match(privacy, /Turning sharing off for the project or your account takes its listings\s+out of the store right away/);
   assert.match(privacy, /copy that belongs to that project/);
   assert.match(read('hosted.html'), /listed in the public MakeItOurs Store/);
+});
+
+// makeitours#253 (approved specrepo/approved/2026-12-16-store-project-viewer): the 3D panel.
+test('a project that opens in 3D offers View in 3D; one listed by an older version does not', () => {
+  const commit = 'c'.repeat(40);
+  const withViewer = partsHtml({ ...liveProject, parts: [livePart], viewer: { commit } });
+  assert.match(withViewer, new RegExp(`class="btn store-view" data-id="${liveProject.id}" data-commit="${commit}"`));
+  assert.doesNotMatch(partsHtml({ ...liveProject, parts: [livePart] }), /store-view/);
+  assert.doesNotMatch(partsHtml({ ...liveProject, parts: [livePart], viewer: { commit: 'not-a-commit' } }), /store-view/);
+  assert.equal(viewerUrl('https://makeitours-api.bengesoftwarellc.com/', 'a'.repeat(32), commit),
+    `store-viewer/index.html?store=${'a'.repeat(32)}%40${commit}&api=https%3A%2F%2Fmakeitours-api.bengesoftwarellc.com`);
+  assert.match(viewerFailureText('store_version_changed'), /newer version/);
+  assert.match(viewerFailureText('anything'), /parts list still works/);
+});
+
+test('a selection reference matches the service: a short code for one whole section, else a link', () => {
+  const project_id = 'a'.repeat(32);
+  const commit = 'c'.repeat(40);
+  assert.equal(sectionSlug('Pool Équipment'), 'pool-equipment');
+  assert.deepEqual(selectionReference({ project_id, commit, sections: ['pool-equipment'], part_ids: [] }), {
+    link: `makeitours://store/${project_id}@${commit}?s=eyJzZWN0aW9ucyI6WyJwb29sLWVxdWlwbWVudCJdLCJwYXJ0X2lkcyI6W119`,
+    code: `MIO-${project_id.slice(0, 12)}-${commit.slice(0, 7)}-pool-equipment`,
+  });
+  const mixed = selectionReference({ project_id, commit, sections: ['pool'], part_ids: ['1'.repeat(64)] });
+  assert.equal(mixed.code, null);
+  const body = JSON.parse(Buffer.from(mixed.link.split('?s=')[1].replaceAll('-', '+').replaceAll('_', '/'), 'base64').toString());
+  assert.deepEqual(body, { sections: ['pool'], part_ids: ['1'.repeat(64)] });
+});
+
+test('the live page has the 3D panel and the privacy page says what it shows', () => {
+  const html = readFileSync(join(root, 'store.html'), 'utf8');
+  assert.match(html, /<dialog id="store-viewer-dialog"/);
+  assert.match(html, /<iframe id="store-viewer-frame" title="Project in 3D"/);
+  assert.match(readFileSync(join(root, 'privacy.html'), 'utf8'), /opened in 3D in the store/);
 });

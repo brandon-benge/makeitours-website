@@ -95,6 +95,15 @@ ${REPORT_REASONS.map(([value, label]) => `        <option value="${value}">${lab
   </dialog>
 `;
 
+// makeitours#253: the 3D viewer panel (the vendored python-cad-tools viewer in store mode).
+const viewerDialog = `  <dialog id="store-viewer-dialog" aria-labelledby="store-viewer-title">
+    <form method="dialog" class="store-viewer-head"><h3 id="store-viewer-title">Project</h3><button type="submit" class="btn secondary">Close</button></form>
+    <p class="muted">Untick what you don't want; it leaves the view. Each part comes whole, with everything it is built from. Then choose Use these parts.</p>
+    <iframe id="store-viewer-frame" title="Project in 3D" src="about:blank"></iframe>
+    <div id="store-viewer-picked" class="store-viewer-picked" role="status" aria-live="polite" hidden></div>
+  </dialog>
+`;
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -127,7 +136,7 @@ ${live ? '  <h1>MakeItOurs Store</h1>' : `  <h1>MakeItOurs Store <span class="st
     <input id="store-q" type="search" placeholder="Try swing, cedar or bench" autocomplete="off">
   </form>
 ${live ? liveList : previewList}  <p class="muted" id="store-toast" role="status" aria-live="polite"></p>
-${live ? reportDialog : ''}
+${live ? reportDialog + viewerDialog : ''}
   <h2 id="in-the-app">Adding a part in the app${live ? '' : ' <span class="store-label">Mockup</span>'}</h2>
   <p>How a copied reference becomes part of your design.${live ? '' : ' These screens are a mockup of the app flow, which is still being built.'}</p>
   <ol class="store-flow">

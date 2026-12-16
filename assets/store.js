@@ -134,10 +134,45 @@ export function projectHtml(p) {
   </article>`;
 }
 
+/**
+ * makeitours#253 (approved specrepo/approved/2026-12-16-store-project-viewer): the link and, for
+ * exactly one whole section, the short code that name a store selection. The same encoding as the
+ * service (`storeSelectionReference`), which resolves both.
+ */
+export function sectionSlug(section) {
+  return String(section).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+}
+
+export function selectionReference({ project_id, commit, sections, part_ids }) {
+  const json = JSON.stringify({ sections, part_ids });
+  const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  const slug = sections.length === 1 && !part_ids.length ? sectionSlug(sections[0]) : '';
+  return {
+    link: `makeitours://store/${project_id}@${commit}?s=${b64}`,
+    code: slug ? `MIO-${project_id.slice(0, 12)}-${commit.slice(0, 7)}-${slug}` : null,
+  };
+}
+
+/** Where the vendored viewer opens one project's listed version (store mode). */
+export function viewerUrl(api, projectId, commit) {
+  const params = new URLSearchParams({ store: `${projectId}@${commit}`, api: new URL(api).origin });
+  return `store-viewer/index.html?${params}`;
+}
+
+/** What the viewer panel says when the viewer can't open the project. */
+export function viewerFailureText(error) {
+  if (error === 'store_version_changed') return 'Its maker published a newer version. Close this and open the project again.';
+  if (error === 'store_rate_limited') return 'Too many projects opened just now. Try again in a minute.';
+  return "This project's 3D view isn't available. Its parts list still works.";
+}
+
 /** A project's parts, each with its reference, Copy reference and Report misuse. */
 export function partsHtml(project) {
   if (!project.parts?.length) return '<p class="muted">This project has no parts listed right now.</p>';
-  return `<h4>Parts you can add to your project</h4><ul class="store-parts">${project.parts.map((x) => `
+  const view = project.viewer?.commit && /^[0-9a-f]{40}$/.test(project.viewer.commit)
+    ? `<p><button type="button" class="btn store-view" data-id="${esc(project.id)}" data-commit="${esc(project.viewer.commit)}" data-name="${esc(project.name)}">View in 3D and pick parts</button></p>`
+    : '';
+  return `${view}<h4>Parts you can add to your project</h4><ul class="store-parts">${project.parts.map((x) => `
     <li class="store-part">
       <div class="store-part-head"><strong>${esc(x.name)}</strong>${x.size ? `<span class="muted">${esc(x.size)}</span>` : ''}</div>
       ${x.summary ? `<p class="store-part-summary">${esc(x.summary)}</p>` : ''}
@@ -234,6 +269,50 @@ export function startLive(doc, list, fetchImpl = globalThis.fetch?.bind(globalTh
     button.textContent = 'Hide parts';
   };
 
+  // makeitours#253: the 3D viewer panel. The viewer posts what is ticked; the page makes the reference.
+  const viewerDialog = doc.getElementById('store-viewer-dialog');
+  const viewerFrame = doc.getElementById('store-viewer-frame');
+  const picked = doc.getElementById('store-viewer-picked');
+  let viewing = null;
+  const openViewer = (button) => {
+    if (!viewerDialog?.showModal || !viewerFrame) { say('The 3D view needs a newer browser. The parts list still works.'); return; }
+    viewing = { project_id: button.dataset.id ?? '', commit: button.dataset.commit ?? '', button };
+    doc.getElementById('store-viewer-title').textContent = button.dataset.name ?? 'Project';
+    if (picked) { picked.hidden = true; picked.innerHTML = ''; }
+    viewerFrame.src = viewerUrl(api, viewing.project_id, viewing.commit);
+    viewerDialog.showModal();
+  };
+  viewerDialog?.addEventListener('close', () => {
+    if (viewerFrame) viewerFrame.src = 'about:blank';
+    viewing?.button.focus();
+    viewing = null;
+  });
+  doc.defaultView?.addEventListener?.('message', (event) => {
+    const data = event.data;
+    if (event.origin !== doc.defaultView.location.origin || event.source !== viewerFrame?.contentWindow || !viewing || !data || !picked) return;
+    if (data.type === 'makeitours-store-viewer' && data.state === 'failed') { say(viewerFailureText(data.error)); return; }
+    if (data.type !== 'makeitours-store-selection' || data.project_id !== viewing.project_id || data.commit !== viewing.commit ||
+      !Array.isArray(data.sections) || !Array.isArray(data.part_ids)) return;
+    const reference = selectionReference({ project_id: viewing.project_id, commit: viewing.commit,
+      sections: data.sections.map(String), part_ids: data.part_ids.map(String) });
+    const copyText = reference.code ?? reference.link;
+    picked.innerHTML = `<p><strong>${esc(String(data.element_count ?? ''))} elements picked.</strong> Copy this, then in the MakeItOurs app choose Use a Store Part and paste it.</p>
+      <code class="store-ref">${esc(copyText)}</code>
+      <button type="button" class="btn store-copy" data-reference="${esc(copyText)}">Copy reference</button>`;
+    picked.hidden = false;
+  });
+  picked?.addEventListener('click', async (event) => {
+    const button = event.target.closest('.store-copy');
+    if (!button) return;
+    const reference = button.dataset.reference ?? '';
+    try {
+      await doc.defaultView.navigator.clipboard.writeText(reference);
+      picked.querySelector('p').textContent = 'Copied. In the MakeItOurs app, choose Use a Store Part and paste it.';
+    } catch {
+      picked.querySelector('p').textContent = 'Select the reference to copy it, then paste it in the MakeItOurs app under Use a Store Part.';
+    }
+  });
+
   let reporting = null;
   const report = (button) => {
     reporting = { id: button.dataset.part ?? '', name: button.dataset.name ?? 'this part', button };
@@ -276,6 +355,7 @@ export function startLive(doc, list, fetchImpl = globalThis.fetch?.bind(globalTh
     if (!button) return;
     if (button.classList.contains('store-open')) return open(button);
     if (button.classList.contains('store-report')) return report(button);
+    if (button.classList.contains('store-view')) return openViewer(button);
     if (button.classList.contains('store-copy')) {
       const reference = button.dataset.reference ?? '';
       try {
