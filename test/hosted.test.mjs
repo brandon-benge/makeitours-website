@@ -42,7 +42,7 @@ test('the page shows the website#21 launch prices and sells nothing on the site'
   assert.match(plans, /Pack MPUs never expire/);
   assert.match(plans, /no free trial/);
   assert.match(plans, /usage limits per request and per day still apply/);
-  assert.match(plans, /nothing is on sale yet/);
+  assert.doesNotMatch(plans, /nothing is on sale yet/, 'launched 2026-12-17');
   assert.match(plans, /your App Store region may show a different price/);
   assert.doesNotMatch(page, /Pricing coming soon/);
   assert.doesNotMatch(page.slice(page.indexOf('id="features"')), /\$\s?\d/);

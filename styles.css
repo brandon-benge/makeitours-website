@@ -636,3 +636,6 @@ table.compare tbody th { white-space: nowrap; }
 #store-report-dialog select, #store-report-dialog textarea { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg, var(--surface)); color: var(--text); width: 100%; box-sizing: border-box; }
 .store-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .store-dialog-actions button { font-family: inherit; cursor: pointer; }
+
+/* 2026-12-17: the iPhone and Mac App Store links. */
+.app-store-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }

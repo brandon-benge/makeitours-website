@@ -1,4 +1,7 @@
 {
-  "state": "pre-launch",
-  "appStoreUrl": null
+  "state": "launched",
+  "appStoreUrls": {
+    "iphone": "https://apps.apple.com/app/id6829870836",
+    "mac": "https://apps.apple.com/app/id6803645226"
+  }
 }

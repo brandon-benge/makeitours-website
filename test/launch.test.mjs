@@ -11,20 +11,24 @@ import { applyLaunch, launchCopy, readLaunch, validLaunch } from '../scripts/lau
 // launched wording. The site ships pre-launch until #39's release.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = name => readFileSync(join(root, name), 'utf8');
-const store = 'https://apps.apple.com/us/app/makeitours/id0000000000';
-const launched = { state: 'launched', appStoreUrl: store };
+const iphone = 'https://apps.apple.com/app/id0000000001';
+const mac = 'https://apps.apple.com/app/id0000000002';
+const launched = { state: 'launched', appStoreUrls: { iphone, mac } };
 const prelaunchWords = /pre-launch|Pre-launch|staging|on sale yet|not open|Not open|can't be followed|no launch date|in testing/;
 const main = html => html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 
-test('the site is pre-launch and every page matches content/launch.json', () => {
-  assert.equal(readLaunch().state, 'pre-launch');
+test('the site is launched with both apps\' App Store pages, and every page matches content/launch.json', () => {
+  const live = readLaunch();
+  assert.equal(live.state, 'launched');
+  assert.deepEqual(live.appStoreUrls, { iphone: 'https://apps.apple.com/app/id6829870836', mac: 'https://apps.apple.com/app/id6803645226' });
   const result = spawnSync(process.execPath, [join(root, 'scripts/render-launch.mjs'), '--check'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
 
-test('launched needs an App Store link', () => {
-  assert.throws(() => validLaunch({ state: 'launched', appStoreUrl: null }), /appStoreUrl/);
-  assert.throws(() => validLaunch({ state: 'launched', appStoreUrl: 'https://example.com/app' }), /appStoreUrl/);
+test('launched needs both App Store links, iPhone and Mac', () => {
+  assert.throws(() => validLaunch({ state: 'launched', appStoreUrls: null }), /appStoreUrls.iphone/);
+  assert.throws(() => validLaunch({ state: 'launched', appStoreUrls: { iphone } }), /appStoreUrls.mac/);
+  assert.throws(() => validLaunch({ state: 'launched', appStoreUrls: { iphone, mac: 'https://example.com/app' } }), /appStoreUrls.mac/);
   assert.throws(() => validLaunch({ state: 'open' }), /state/);
   assert.equal(validLaunch(launched).state, 'launched');
 });
@@ -46,7 +50,7 @@ test('launched pages drop the pre-launch wording and link the App Store', () => 
     for (const m of blocksOnly.matchAll(/<!-- launch:([\w-]+) -->([\s\S]*?)<!-- \/launch:\1 -->/g)) {
       assert.doesNotMatch(m[2], prelaunchWords, `${name} ${m[1]}`);
     }
-    assert.ok(blocksOnly.includes(`href="${store}"`), name);
+    assert.ok(blocksOnly.includes(`href="${iphone}"`) && blocksOnly.includes(`href="${mac}"`), name);
     assert.doesNotMatch(main(blocksOnly), /href="#today"/, `${name}: no link to a removed section`);
   }
   const started = main(applyLaunch(read('getting-started.html'), blocks).html);

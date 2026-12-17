@@ -18,7 +18,9 @@ test('the home page has one primary action, to Getting Started', () => {
   assert.doesNotMatch(html, /aria-disabled="true"/, 'no disabled buttons');
   assert.doesNotMatch(html, /Coming soon to the App Store/);
   assert.match(html, /href="getting-started.html#byoi"/);
-  assert.match(html, /href="roadmap.html"/);
+  // Launched (2026-12-17): the devices section links both App Store pages; the roadmap stays in the header.
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6829870836"/);
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6803645226"/);
   assert.match(html, /Make it yours\. Make it ours\./, 'the ad film stays');
 });
 
@@ -31,20 +33,22 @@ test('Getting Started lists Hosted first, as the least setup, without calling it
   assert.match(html, /data-film-slot="overview:hosted"/);
   assert.ok(html.indexOf('data-film-slot="overview:hosted"') < byoi);
   assert.match(html, /id="compare"[\s\S]*<table class="pricing compare">/);
-  assert.match(html, /id="hosted-steps"[\s\S]*can't be followed yet/);
+  assert.match(html, /id="hosted-steps"[\s\S]*Follow these steps for your first Hosted project/);
 });
 
 test('Getting Started is honest about availability', () => {
   const html = main('getting-started.html');
-  assert.match(html, /Not open to the public yet/);
-  assert.match(html, /no public sign-up, purchase or App Store release yet, and no launch date/);
+  assert.match(html, /Available on the App Store/);
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6829870836">Download on the App Store for iPhone/);
+  assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/id6803645226">Download on the App Store for Mac/);
+  assert.doesNotMatch(html, /Not open to the public yet|no launch date/);
   assert.match(html, /independent review/);
   assert.doesNotMatch(html, /\$\d/, 'prices live on the Hosted page');
 });
 
 test('Getting Started links each answer where the question comes up', () => {
   const html = main('getting-started.html');
-  for (const href of ['hosted.html#plans', 'hosted.html#features', 'privacy.html', 'security.html#hosted-sign-in', 'roadmap.html',
+  for (const href of ['hosted.html#plans', 'hosted.html#features', 'privacy.html', 'security.html#hosted-sign-in',
     'docs/release-notes/index.html', 'support.html', 'docs/new-to-github/index.html', 'docs/ai-key-openrouter/index.html']) {
     assert.ok(html.includes(`href="${href}"`), href);
   }
