@@ -44,7 +44,7 @@ test('Getting Started is honest about availability', () => {
 
 test('Getting Started links each answer where the question comes up', () => {
   const html = main('getting-started.html');
-  for (const href of ['hosted.html#plans', 'hosted.html#features', 'privacy.html', 'security.html', 'roadmap.html',
+  for (const href of ['hosted.html#plans', 'hosted.html#features', 'privacy.html', 'security.html#hosted-sign-in', 'roadmap.html',
     'docs/release-notes/index.html', 'support.html', 'docs/new-to-github/index.html', 'docs/ai-key-openrouter/index.html']) {
     assert.ok(html.includes(`href="${href}"`), href);
   }

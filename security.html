@@ -31,7 +31,7 @@
 <main>
   <div class="wrap">
     <h1>Security</h1>
-    <p class="muted">Last updated: August 14, 2026 · Benge Software LLC</p>
+    <p class="muted">Last updated: December 17, 2026 · Benge Software LLC</p>
 
     <p>
       The <a href="privacy.html">Privacy Policy</a> covers what data MakeItOurs
@@ -94,15 +94,35 @@
       trusted-device sync — and that sync channel is itself end-to-end
       encrypted by Apple, not something MakeItOurs implements or could weaken.
     </p>
+    <p>
+      The one exception is your <strong>default AI</strong>, the key and
+      model that every Bring Your Own Infra project uses unless it has its
+      own. Setting one is the opt-in: it is saved as a single synced Keychain
+      item, so your Mac and iPhone signed in to the same Apple Account share
+      it through iCloud Keychain. It never goes to MakeItOurs servers.
+      Removing the default deletes it from every device.
+    </p>
+
+    <h2 id="hosted-sign-in">Hosted sign-in</h2>
+    <p>
+      Hosted uses Sign in with Apple; MakeItOurs never sees your Apple
+      password. After you sign in, the app keeps only a renewable sign-in in
+      its own Keychain item, device-only and never synced, so each Mac or
+      iPhone signs in on its own. Every request to Hosted travels over the
+      same HTTPS transport described above, with a short-lived access token
+      in an <code>Authorization: Bearer</code> header, never in a URL.
+      Hosted needs no AI provider key or GitHub token from you.
+    </p>
 
     <h2>Net result</h2>
     <p>
       Every credential-carrying path in the app — AI provider requests,
       GitHub OAuth, GitHub API calls, and the one place GitHub requires more
       than TLS — uses standard, unmodified system transport plus the
-      specific extra encryption each provider's own API requires. Nothing
-      here relies on a server we run: the credential either stays on your
-      device, or travels encrypted, directly to the provider it belongs to.
+      specific extra encryption each provider's own API requires. With Bring
+      Your Own Infra, nothing here relies on a server we run: the credential
+      either stays on your devices, or travels encrypted, directly to the
+      provider it belongs to.
     </p>
 
     <p>

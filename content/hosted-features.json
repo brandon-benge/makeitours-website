@@ -52,6 +52,12 @@
         "vsByoi": "BYOI sends each message straight to your own AI. Hosted can talk the change through with you first and builds only the plan you submit.",
         "availability": "Included with Hosted on Mac and iPhone. On by default; your choice is remembered per project.",
         "limits": "Each planning reply uses MPUs at its real cost. While a plan is open, other changes to the project wait until you submit or discard it."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/plan-first/bf2de821e80d.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/plan-first/bf2de821e80d.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/plan-first/bf2de821e80d.vtt",
+        "seconds": 34.0
       }
     },
     {
@@ -73,6 +79,12 @@
         "vsByoi": "BYOI opens the documents its last build made. Hosted makes new ones from your current camera angle on request.",
         "availability": "Included with Hosted.",
         "limits": "Perspective files show what is on screen. Standard plan and elevation drawings are a separate choice."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/j-perspective/7ca884c2e983.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-perspective/7ca884c2e983.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-perspective/7ca884c2e983.vtt",
+        "seconds": 7.0
       }
     },
     {
@@ -94,6 +106,12 @@
         "vsByoi": "BYOI can add views too, but your own AI model has to read the pictures. Hosted reads every view at each step: planning, building and review.",
         "availability": "Included with Hosted on Mac and iPhone.",
         "limits": "Each message holds a limited number of views. Views show what was on screen and are deleted soon after the request finishes."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/snapshots/191c49dab16e.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/snapshots/191c49dab16e.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/snapshots/191c49dab16e.vtt",
+        "seconds": 19.5
       }
     },
     {
@@ -115,6 +133,12 @@
         "vsByoi": "BYOI keeps north on your device and tells your own AI. Hosted shares one north with everyone on the project, and Sawyer uses it at every step.",
         "availability": "Included with Hosted on Mac and iPhone.",
         "limits": "Owners and editors can move north; viewers see it. If north isn't set, Sawyer asks which side you mean."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-compass/b2f8187a3bc0.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-compass/b2f8187a3bc0.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-compass/b2f8187a3bc0.vtt",
+        "seconds": 17.0
       }
     },
     {
@@ -165,10 +189,10 @@
         "limits": "You pick from the version on screen. A renamed element is followed by its ID; if it was removed in a newer version, you are asked to pick again."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-mentions/1553c49e8309.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-mentions/1553c49e8309.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-mentions/1553c49e8309.vtt",
-        "seconds": 22.0
+        "video": "https://films.bengesoftwarellc.com/v1/f-mentions-v2/9c33f728019b.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-mentions-v2/9c33f728019b.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-mentions-v2/9c33f728019b.vtt",
+        "seconds": 29.1
       }
     },
     {
@@ -246,10 +270,10 @@
         "limits": "Specifications appear only where the design declares them, and nothing is guessed: missing details are marked unresolved. No prices, suppliers or orders."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/2a30b609e378.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/2a30b609e378.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/2a30b609e378.vtt",
-        "seconds": 11.0
+        "video": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/f7dc4dec61fd.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/f7dc4dec61fd.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-materials-inventory/f7dc4dec61fd.vtt",
+        "seconds": 20.5
       }
     },
     {
@@ -273,10 +297,10 @@
         "limits": "Your plan's usage limits apply. The models offered can change."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-ai/79c66948fe34.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-ai/79c66948fe34.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-ai/79c66948fe34.vtt",
-        "seconds": 15.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-ai/340f40391114.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-ai/340f40391114.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-ai/340f40391114.vtt",
+        "seconds": 4.0
       }
     },
     {
@@ -327,10 +351,10 @@
         "limits": "Subscription MPUs and pay-as-you-go MPUs are always shown apart. Subscription MPUs are used first. A heads-up appears below 50 MPUs or near a plan limit. Changes that don't finish still show what they used."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-mpu-balance/49761efa8738.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-mpu-balance/49761efa8738.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-mpu-balance/49761efa8738.vtt",
-        "seconds": 15.5
+        "video": "https://films.bengesoftwarellc.com/v1/j-mpu-balance/448fb6ed1b7c.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-mpu-balance/448fb6ed1b7c.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-mpu-balance/448fb6ed1b7c.vtt",
+        "seconds": 7.5
       }
     },
     {
@@ -354,10 +378,10 @@
         "limits": "Build times depend on the change you ask for."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-infrastructure/1f03f123d658.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-infrastructure/1f03f123d658.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-infrastructure/1f03f123d658.vtt",
-        "seconds": 15.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-infrastructure/c395f2eee8bc.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-infrastructure/c395f2eee8bc.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-infrastructure/c395f2eee8bc.vtt",
+        "seconds": 6.5
       }
     },
     {
@@ -381,10 +405,10 @@
         "limits": "You still need an Apple ID and a MakeItOurs sign-in."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-accounts/e27b0d069527.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-accounts/e27b0d069527.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-accounts/e27b0d069527.vtt",
-        "seconds": 15.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-accounts/defa093008c5.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-accounts/defa093008c5.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-accounts/defa093008c5.vtt",
+        "seconds": 10.0
       }
     },
     {
@@ -435,10 +459,10 @@
         "limits": "Projects are private until you share them. Viewers can look but not change anything; editors can send changes, paid from their own plan. You can change a role or remove someone at any time, and turn on a public link that shows only the project name, its version and the live site."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-sharing/fb8561603fe8.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-sharing/fb8561603fe8.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-sharing/fb8561603fe8.vtt",
-        "seconds": 15.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-sharing/c342b286be39.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-sharing/c342b286be39.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-sharing/c342b286be39.vtt",
+        "seconds": 4.0
       }
     },
     {
@@ -462,10 +486,10 @@
         "limits": "Changes run one at a time, not as live co-editing. A change that fails leaves earlier work in place."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/g-teamwork/e96dc8185226.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/g-teamwork/e96dc8185226.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/g-teamwork/e96dc8185226.vtt",
-        "seconds": 15.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-teamwork/49e5ceecc888.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-teamwork/49e5ceecc888.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-teamwork/49e5ceecc888.vtt",
+        "seconds": 24.0
       }
     },
     {
@@ -543,7 +567,13 @@
         "availability": "Included with Hosted on Mac and iPhone. Each picture uses your plan's usage.",
         "limits": "Pictures are AI impressions of your design, not exact renderings. Verify dimensions and suitability for your own use. Pictures are kept for 30 days; download the ones you want to keep."
       },
-      "gate": "realistic_images"
+      "gate": "realistic_images",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-photoreal-views/411fe1c27fc2.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-photoreal-views/411fe1c27fc2.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-photoreal-views/411fe1c27fc2.vtt",
+        "seconds": 29.4
+      }
     },
     {
       "id": "recovery",
@@ -564,6 +594,12 @@
         "vsByoi": "BYOI retries inside a run, but a run that stops starts over.",
         "availability": "Included with Hosted.",
         "limits": "Some failures still need a new request, and retries can use your plan's usage."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/j-recovery-v2/59535e3c09f9.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-recovery-v2/59535e3c09f9.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-recovery-v2/59535e3c09f9.vtt",
+        "seconds": 20.0
       }
     },
     {
@@ -587,10 +623,10 @@
         "limits": "Very old versions may need a tool update before they can be published again."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/h07-hosted-versions/79f4f86efdb3.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/h07-hosted-versions/79f4f86efdb3.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/h07-hosted-versions/79f4f86efdb3.vtt",
-        "seconds": 22.0
+        "video": "https://films.bengesoftwarellc.com/v1/j-versions/c0bc9a9e8c9f.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-versions/c0bc9a9e8c9f.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-versions/c0bc9a9e8c9f.vtt",
+        "seconds": 9.5
       }
     },
     {
@@ -614,10 +650,10 @@
         "limits": "Updates never happen without your confirmation. If checks fail, your project stays on its current tools."
       },
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/f-updates/105394c64740.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/f-updates/105394c64740.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/f-updates/105394c64740.vtt",
-        "seconds": 12.5
+        "video": "https://films.bengesoftwarellc.com/v1/j-updates-v2/a91eadf62d13.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-updates-v2/a91eadf62d13.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-updates-v2/a91eadf62d13.vtt",
+        "seconds": 21.5
       }
     },
     {
@@ -639,21 +675,27 @@
         "vsByoi": "With BYOI, failures show in your own GitHub and provider accounts.",
         "availability": "Included with Hosted.",
         "limits": "An alert means we look into it. It is not a guaranteed fix or response time."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/j-monitoring/16ec66c5a923.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/j-monitoring/16ec66c5a923.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/j-monitoring/16ec66c5a923.vtt",
+        "seconds": 4.0
       }
     }
   ],
   "overviews": {
     "hosted": {
-      "video": "https://films.bengesoftwarellc.com/v1/hosted-overview-polish-01/0752a75c2ffe.mp4",
-      "poster": "https://films.bengesoftwarellc.com/v1/hosted-overview-polish-01/0752a75c2ffe.jpg",
-      "captions": "https://films.bengesoftwarellc.com/v1/hosted-overview-polish-01/0752a75c2ffe.vtt",
-      "seconds": 79.2
+      "video": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.mp4",
+      "poster": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.jpg",
+      "captions": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.vtt",
+      "seconds": 97.5
     },
     "byoi": {
-      "video": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.mp4",
-      "poster": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.jpg",
-      "captions": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.vtt",
-      "seconds": 80.0
+      "video": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.mp4",
+      "poster": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.jpg",
+      "captions": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.vtt",
+      "seconds": 60.0
     }
   }
 }

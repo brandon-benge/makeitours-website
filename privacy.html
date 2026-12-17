@@ -31,12 +31,12 @@
 <main>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="muted">Last updated: December 7, 2026 · Benge Software LLC</p>
+    <p class="muted">Last updated: December 17, 2026 · Benge Software LLC</p>
 
     <p>
       MakeItOurs ("the app") is published by Benge Software LLC ("we," "us").
       This policy explains what data MakeItOurs handles under its two service
-      options. The optional managed subscription uses a MakeItOurs-operated
+      options. Hosted, the optional managed service, uses a MakeItOurs-operated
       backend to store projects and run AI requests and builds. The
       bring-your-own-infrastructure option instead uses your device, GitHub
       account, GitHub Actions, and chosen AI provider. For technical detail
@@ -45,9 +45,10 @@
     </p>
 
     <h2>Your service choice</h2>
-    <h3>Managed subscription</h3>
+    <h3>Hosted</h3>
     <p>
-      If you opt in to a subscription, MakeItOurs provides the project
+      If you use Hosted, paid for with a Pro subscription, MPU packs or both,
+      MakeItOurs provides the project
       datastore, source versioning, AI processing, build pipeline, previews,
       and operational support. GitHub is not the system of record for this
       option. You do not select an AI provider or bring an AI API key; we
@@ -56,14 +57,14 @@
 
     <h3>Bring your own infrastructure</h3>
     <p>
-      If you do not subscribe, you can use GitHub as the source of truth for
+      With Bring Your Own Infra, you use GitHub as the source of truth for
       your project and manage your own GitHub Actions. You select a supported
       AI provider and supply your own API key. Project and provider data in
       this path is governed by your agreements with GitHub and the provider
       you choose.
     </p>
 
-    <h2>Data handled by the managed subscription</h2>
+    <h2>Data handled by Hosted</h2>
     <h3>Account and subscription data</h3>
     <p>
       We process the identifiers and records needed to authenticate you,
@@ -161,7 +162,8 @@
     <p>
       On Mac, local project files and app settings remain in local storage.
       GitHub authorization and locally used AI provider keys are stored in
-      Keychain. On iPhone and iPad, the app does not keep a local project copy;
+      Keychain. If you set a default AI, its key and model are shared with
+      your own Apple devices through iCloud Keychain, never with us. On iPhone and iPad, the app does not keep a local project copy;
       GitHub authorization is stored in Keychain.
     </p>
 
@@ -193,7 +195,7 @@
       including location, camera and device details, and when it was taken,
       and it resizes large photos.
     </p>
-    <h3>Managed subscription</h3>
+    <h3>Hosted</h3>
     <p>
       Images go through our AI gateway to OpenRouter and the AI model
       providers it passes them to, together with your request. Our service removes metadata again when it
@@ -231,7 +233,7 @@
 
     <h2>Service providers and disclosures</h2>
     <p>
-      We use service providers to deliver the managed subscription, including
+      We use service providers to deliver Hosted, including
       Cloudflare for request processing, storage, queues, AI routing,
       sandboxed builds, analytics, and previews; a managed source-control
       service for project history; OpenRouter and the AI model providers it
