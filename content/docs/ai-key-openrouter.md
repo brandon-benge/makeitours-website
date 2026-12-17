@@ -18,20 +18,23 @@ These are the whole setup. The illustrated walkthrough at the end of this page s
 2. **Add credits** on the [Credits page](https://openrouter.ai/settings/credits). Start small; you can add more later.
 3. **Create a key** on the [Keys page](https://openrouter.ai/settings/keys). Give it a name you'll recognise, such as *MakeItOurs*, and set a credit limit.
 4. **Copy the key straight away**, while it's on screen, and keep it private. Treat it like a password: anyone who has it can spend your credits.
-5. **Paste the key into MakeItOurs.** On the Mac, open your project's menu and choose **AI Settings…**. On iPhone, open your project's menu and choose **Set Up Remote AI**. Choose **OpenRouter** as the provider and paste the key.
-6. **Pick a model.** Press **Fetch Models**, choose one, then press **Save** (Mac) or **Save Selection** (iPhone).
+5. **Paste the key into MakeItOurs once.** Open **Account Management**, find **Default AI** and choose **Set Default AI…**. Choose **OpenRouter** as the provider and paste the key. This works the same on the Mac and on iPhone.
+6. **Pick a model.** Press **Fetch Models**, choose one, then press **Save**. Every Bring Your Own Infra project you own now uses this key and model.
+
+**One project needs a different key?** Give just that project its own: on the Mac, open the project's menu and choose **AI Settings…**; on iPhone, open the project's menu and choose **Set Up Remote AI**. Paste the key, press **Fetch Models**, choose a model, then press **Save** (Mac) or **Save Selection** (iPhone). That project keeps its own key; the others keep using the default.
 
 ## Changing or replacing your key
 
 You can change your key at any time, for example if it reaches its limit or you think someone else has seen it.
 
 1. Create a new key on OpenRouter's [Keys page](https://openrouter.ai/settings/keys).
-2. In MakeItOurs, open **AI Settings…** on the Mac or **Change Remote AI** on iPhone, paste the new key and save.
+2. In MakeItOurs, open **Account Management** and choose **Change Default AI…**, paste the new key and save. For a project with its own key, open **AI Settings…** on the Mac or **Change Remote AI** on iPhone instead.
 3. Delete the old key on OpenRouter's Keys page, so it can't be used again.
 
 ## How MakeItOurs protects your key
 
-- On the Mac, the key is stored in your Apple Keychain and handed only to the AI tool running on your Mac.
+- Your default AI key and model are stored in your Apple Keychain and shared only with your own trusted Apple devices through iCloud Keychain, so the Mac and iPhone use the same default.
+- On the Mac, the key is handed only to the AI tool running on your Mac.
 - For requests you send from iPhone, the key is encrypted on your device before it's uploaded as a GitHub secret in your own project. GitHub can't show it again, even to us.
 - The key never goes to MakeItOurs servers, and it isn't written to the project or the app's logs.
 

@@ -18,7 +18,7 @@
       "summary": "How to get an OpenRouter API key for Bring Your Own Infra, set a spending limit, paste it into MakeItOurs and change it later.",
       "audience": "public",
       "status": "needs-review",
-      "updated": "2026-11-11",
+      "updated": "2026-12-17",
       "version": "Staging pilot",
       "source": "ai-key-openrouter.md",
       "workflow": "ai-key-openrouter.json"

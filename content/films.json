@@ -1,9 +1,9 @@
 {
   "byoiOverview": {
-    "video": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.mp4",
-    "poster": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.jpg",
-    "captions": "https://films.bengesoftwarellc.com/v1/byoi-overview-polish-01/80913ab120ce.vtt",
-    "seconds": 80.0
+    "video": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.mp4",
+    "poster": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.jpg",
+    "captions": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.vtt",
+    "seconds": 60.0
   },
   "byoiSetup": [
     {
@@ -61,12 +61,21 @@
       }
     },
     {
+      "title": "Switch or disconnect GitHub",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/g-github-disconnect/bbaba0088fcf.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/g-github-disconnect/bbaba0088fcf.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/g-github-disconnect/bbaba0088fcf.vtt",
+        "seconds": 14.0
+      }
+    },
+    {
       "title": "Publish from the Mac",
       "film": {
-        "video": "https://films.bengesoftwarellc.com/v1/g-mac-publish/f414704189e5.mp4",
-        "poster": "https://films.bengesoftwarellc.com/v1/g-mac-publish/f414704189e5.jpg",
-        "captions": "https://films.bengesoftwarellc.com/v1/g-mac-publish/f414704189e5.vtt",
-        "seconds": 13.0
+        "video": "https://films.bengesoftwarellc.com/v1/g-mac-publish-v2/ab3441ec069d.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/g-mac-publish-v2/ab3441ec069d.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/g-mac-publish-v2/ab3441ec069d.vtt",
+        "seconds": 15.0
       }
     },
     {
@@ -88,6 +97,15 @@
       }
     },
     {
+      "title": "Work with a helper",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/b-collaborators/e94222bb6369.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/b-collaborators/e94222bb6369.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/b-collaborators/e94222bb6369.vtt",
+        "seconds": 18.0
+      }
+    },
+    {
       "title": "Change your AI key on the Mac",
       "film": {
         "video": "https://films.bengesoftwarellc.com/v1/g-llm-key-mac/790055e750d3.mp4",
@@ -106,12 +124,30 @@
       }
     },
     {
+      "title": "Use one AI key for every project",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-default-ai/024ee5777502.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-default-ai/024ee5777502.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-default-ai/024ee5777502.vtt",
+        "seconds": 16.8
+      }
+    },
+    {
       "title": "Materials inventory in every build",
       "film": {
         "video": "https://films.bengesoftwarellc.com/v1/b-materials-inventory/ad0aa5d3111c.mp4",
         "poster": "https://films.bengesoftwarellc.com/v1/b-materials-inventory/ad0aa5d3111c.jpg",
         "captions": "https://films.bengesoftwarellc.com/v1/b-materials-inventory/ad0aa5d3111c.vtt",
         "seconds": 10.5
+      }
+    },
+    {
+      "title": "Add a snapshot to your message",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.vtt",
+        "seconds": 17.5
       }
     }
   ]

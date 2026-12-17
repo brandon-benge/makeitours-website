@@ -25,14 +25,14 @@
       "pointer": { "lookFor": "Copy", "where": "beside your new key, shown right after you create it" }
     },
     {
-      "title": "Paste it into MakeItOurs",
-      "description": "Mac: project menu, AI Settings…. iPhone: project menu, Set Up Remote AI. Choose OpenRouter and paste the key.",
-      "pointer": { "lookFor": "API key", "where": "AI Settings (Mac) or Remote AI Setup (iPhone), with Provider set to OpenRouter" }
+      "title": "Paste it into MakeItOurs once",
+      "description": "Account Management, Default AI, Set Default AI…. Choose OpenRouter and paste the key. Every Bring Your Own Infra project you own uses it.",
+      "pointer": { "lookFor": "API key", "where": "Default AI in Account Management, with Provider set to OpenRouter" }
     },
     {
       "title": "Pick a model and save",
       "description": "Press Fetch Models, choose a model, then save. MakeItOurs is ready to take requests.",
-      "pointer": { "lookFor": "Fetch Models", "where": "under Model, then Save (Mac) or Save Selection (iPhone)" }
+      "pointer": { "lookFor": "Fetch Models", "where": "under Model, then Save" }
     }
   ]
 }
