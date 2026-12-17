@@ -9,10 +9,11 @@ import { filter, pageOf, words } from '../assets/store.js';
 // makeitours-website#40 (makeitours#199): the store preview.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = name => readFileSync(join(root, name), 'utf8');
-const page = read('store.html');
+// The sample preview, rendered on demand: store.html itself is the live page once it is on.
+const page = spawnSync(process.execPath, [join(root, 'scripts/render-store.mjs'), '--sample'], { encoding: 'utf8' }).stdout;
 const sample = JSON.parse(read('content/store-sample.json'));
 
-test('store.html is generated from the sample listings', () => {
+test('store.html is up to date with content/store.json', () => {
   const result = spawnSync(process.execPath, [join(root, 'scripts/render-store.mjs'), '--check'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
@@ -70,7 +71,7 @@ test('pages hold 50 projects', () => {
 });
 
 // makeitours-website#41: the live store.
-import { esc, partsHtml, projectHtml, reportText, startLive, storeUrl, unavailableText, REPORT_REASONS } from '../assets/store.js';
+import { esc, partsHtml, projectHtml, reportText, startLive, storeUrl, unavailableText, NO_LISTINGS_TEXT, NO_MATCH_TEXT, REPORT_REASONS } from '../assets/store.js';
 
 const liveProject = {
   id: 'f'.repeat(32), creator_id: 'c'.repeat(32), name: 'Back <Yard>', creator: 'A MakeItOurs maker', listed_at: '2026-11-17T10:00:00.000Z',
@@ -147,8 +148,22 @@ test('the live page renders without sample data, with the report dialog and the 
   assert.match(live, /Report misuse on any part/);
 });
 
-test('the store stays a preview until the owner turns the live store on', () => {
-  assert.equal(JSON.parse(read('content/store.json')).live, false);
+test('the live store is on and reads the production API (owner, 2026-12-16)', () => {
+  const config = JSON.parse(read('content/store.json'));
+  assert.equal(config.live, true);
+  assert.equal(config.api, 'https://makeitours-api.bengesoftwarellc.com');
+});
+
+test('an empty live store says nothing is listed yet, and an empty search says nothing matched', async () => {
+  const empty = async () => ({ ok: true, status: 200, json: async () => ({ projects: [], next: null }) });
+  const page = fakePage();
+  await startLive(page.doc, page.list, empty);
+  assert.equal(page.el('store-empty').hidden, false);
+  assert.equal(page.el('store-empty').textContent, NO_LISTINGS_TEXT);
+  const searched = fakePage();
+  searched.el('store-q').value = 'bench';
+  await startLive(searched.doc, searched.list, empty);
+  assert.equal(searched.el('store-empty').textContent, NO_MATCH_TEXT);
 });
 
 test('privacy and Hosted copy explain store listings, removal and copies', () => {
