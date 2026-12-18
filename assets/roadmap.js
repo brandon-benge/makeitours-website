@@ -47,7 +47,7 @@ if (typeof document !== 'undefined') {
     try {
       const issues = await loadRoadmapIssues();
       const groups = [
-        [item => item.state === 'open' && !item.parked && item.phase === 'phase:1', 'Pre-pilot public work'],
+        [item => item.state === 'open' && !item.parked && item.phase === 'phase:1', 'Current public work'],
         [item => item.state === 'open' && item.parked, 'Parked public work'],
         [item => item.state === 'open' && !item.parked && item.phase === 'phase:later', 'Other planned public work'],
         [item => item.state === 'closed', 'Closed public records — not release announcements'],
