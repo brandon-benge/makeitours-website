@@ -134,7 +134,7 @@ export function projectHtml(p) {
   </article>`;
 }
 
-/** A project's parts, each with its reference, Copy reference and Report misuse. */
+/** A project's parts, each with its short code, Copy link and Report misuse. The app takes the link, not the code. */
 export function partsHtml(project) {
   if (!project.parts?.length) return '<p class="muted">This project has no parts listed right now.</p>';
   return `<h4>Parts you can add to your project</h4><ul class="store-parts">${project.parts.map((x) => `
@@ -143,8 +143,8 @@ export function partsHtml(project) {
       ${x.summary ? `<p class="store-part-summary">${esc(x.summary)}</p>` : ''}
       ${tagList(x.tags)}
       <div class="store-part-actions">
-        <code class="store-ref" title="Reference to paste in the app">${esc(x.reference.code)}</code>
-        <button type="button" class="btn secondary store-copy" data-reference="${esc(x.reference.code)}" aria-label="Copy the reference for ${esc(x.name)}">Copy reference</button>
+        <code class="store-ref" title="Short code for this part">${esc(x.reference.code)}</code>
+        <button type="button" class="btn secondary store-copy" data-reference="${esc(x.reference.link)}" data-name="${esc(x.name)}" aria-label="Copy the link for ${esc(x.name)}">Copy link</button>
         <button type="button" class="store-report" data-part="${esc(x.id)}" data-name="${esc(x.name)}" aria-label="Report ${esc(x.name)} for misuse">Report misuse</button>
       </div>
     </li>`).join('')}</ul>`;
@@ -280,7 +280,7 @@ export function startLive(doc, list, fetchImpl = globalThis.fetch?.bind(globalTh
       const reference = button.dataset.reference ?? '';
       try {
         await doc.defaultView.navigator.clipboard.writeText(reference);
-        say(`Copied ${reference}. In the MakeItOurs app, choose Use a Store Part and paste it.`);
+        say(`Copied the link for ${button.dataset.name}. In the MakeItOurs app, choose Use a Store Part and paste it.`);
       } catch {
         say(`Select ${reference} to copy it, then paste it in the MakeItOurs app under Use a Store Part.`);
       }

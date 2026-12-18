@@ -14,7 +14,7 @@
     },
     {
       "title": "Turn on two-factor sign-in",
-      "description": "Open your profile picture, then Settings, then Password and authentication. Use an authenticator app or a passkey.",
+      "description": "Open your profile picture, then Settings, then Password and authentication. Use an authenticator app; you can add a passkey afterwards.",
       "pointer": { "lookFor": "Enable two-factor authentication", "where": "Settings › Password and authentication" },
       "link": { "label": "GitHub's two-factor help", "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication" }
     },
@@ -42,7 +42,7 @@
     {
       "title": "You're connected",
       "description": "Back in MakeItOurs, your projects appear. From here on the app saves and builds through GitHub for you.",
-      "pointer": { "lookFor": "Connected", "where": "Account in MakeItOurs" }
+      "pointer": { "lookFor": "Connected", "where": "Account Management in MakeItOurs" }
     }
   ]
 }

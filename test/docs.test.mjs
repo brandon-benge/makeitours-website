@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { renderSite, build } from '../scripts/render-docs.mjs';
 
 function fixture(t, audience = 'public') {
@@ -10,7 +11,7 @@ function fixture(t, audience = 'public') {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'content/docs'), { recursive: true });
   mkdirSync(join(root, 'scripts/docs-assets'), { recursive: true });
-  const doc = { id: 'vision', title: 'Vision', summary: 'Summary', audience, status: 'draft', updated: '2026-10-12', version: 'V1 planning', source: 'vision.md', workflow: 'flow.json' };
+  const doc = { id: 'vision', title: 'Vision', summary: 'Summary', audience, status: audience === 'public' ? 'released' : 'draft', updated: '2026-10-12', version: 'V1 planning', source: 'vision.md', workflow: 'flow.json' };
   const save = () => writeFileSync(join(root, 'content/docs/catalog.json'), JSON.stringify({ audience, documents: [doc] }));
   save();
   writeFileSync(join(root, 'content/docs/vision.md'), '## Example\n<script>alert(1)</script>\n\n[unsafe](javascript:alert(1))\n\n[safe](https://example.com)');
@@ -71,11 +72,19 @@ test('rejects duplicate IDs, invalid dates, missing sources and malformed workfl
 });
 
 test('unwritten entries are inventory text without broken document links', t => {
-  const { root, doc, save } = fixture(t);
+  const { root, doc, save } = fixture(t, 'internal');
   doc.status = 'not-yet-written'; delete doc.source; delete doc.workflow; save();
-  const pages = renderSite(root, 'public');
+  const pages = renderSite(root, 'internal');
   assert.ok(!pages.has('vision/index.html'));
   assert.ok(!pages.get('index.html').includes('href="vision/'));
+});
+
+test('public documents carry a release label, never a working state', t => {
+  const { root, doc, save } = fixture(t);
+  for (const status of ['pre-release', 'pilot', 'released']) { doc.status = status; save(); assert.ok(renderSite(root, 'public').get('index.html').includes(`<p class="label">${status.replaceAll('-', ' ')}</p>`)); }
+  for (const status of ['not-yet-written', 'draft', 'needs-review', 'approved']) { doc.status = status; save(); assert.throws(() => renderSite(root, 'public'), /status/); }
+  const site = renderSite(fileURLToPath(new URL('..', import.meta.url)), 'public');
+  for (const [name, html] of site) if (name.endsWith('.html')) assert.doesNotMatch(html, /needs[ -]review|\bdraft\b/i, name);
 });
 
 test('check detects stale outputs and build rejects output symlinks', t => {

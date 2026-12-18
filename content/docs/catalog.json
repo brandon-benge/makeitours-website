@@ -6,8 +6,8 @@
       "title": "New to GitHub?",
       "summary": "A plain guide to the free GitHub account Bring Your Own Infra uses, what the MakeItOurs App can and can't do, and how to remove it.",
       "audience": "public",
-      "status": "needs-review",
-      "updated": "2026-11-11",
+      "status": "released",
+      "updated": "2026-12-18",
       "version": "MakeItOurs 1.0",
       "source": "new-to-github.md",
       "workflow": "new-to-github.json"
@@ -17,8 +17,8 @@
       "title": "Need an AI key?",
       "summary": "How to get an OpenRouter API key for Bring Your Own Infra, set a spending limit, paste it into MakeItOurs and change it later.",
       "audience": "public",
-      "status": "needs-review",
-      "updated": "2026-12-17",
+      "status": "released",
+      "updated": "2026-12-18",
       "version": "MakeItOurs 1.0",
       "source": "ai-key-openrouter.md",
       "workflow": "ai-key-openrouter.json"
@@ -26,10 +26,10 @@
     {
       "id": "materials-inventory",
       "title": "Materials inventory",
-      "summary": "What the materials inventory lists, how Bring Your Own Infra writes it on every build, and how Hosted makes one for the parts in view.",
+      "summary": "A basic outline of the materials in your design: what it lists, what it leaves out, and how to get one.",
       "audience": "public",
-      "status": "needs-review",
-      "updated": "2026-11-11",
+      "status": "released",
+      "updated": "2026-12-18",
       "version": "MakeItOurs 1.0",
       "source": "materials-inventory.md",
       "workflow": "materials-inventory.json"
@@ -37,10 +37,10 @@
     {
       "id": "product-workflow",
       "title": "From idea to inspectable model",
-      "summary": "A guided explanation of the product workflow.",
+      "summary": "How a description becomes a 3D model you can inspect, change and take with you.",
       "audience": "public",
-      "status": "needs-review",
-      "updated": "2026-10-12",
+      "status": "released",
+      "updated": "2026-12-18",
       "version": "MakeItOurs 1.0",
       "source": "product-workflow.md",
       "workflow": "product-workflow.json"
@@ -48,10 +48,10 @@
     {
       "id": "release-notes",
       "title": "Release notes",
-      "summary": "Verified release updates will appear here.",
+      "summary": "What's in MakeItOurs 1.0 for iPhone, iPad and Mac, what you need to run it, and its limits.",
       "audience": "public",
-      "status": "draft",
-      "updated": "2026-10-12",
+      "status": "released",
+      "updated": "2026-12-18",
       "version": "MakeItOurs 1.0",
       "source": "release-notes.md"
     }

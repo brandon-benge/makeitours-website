@@ -97,7 +97,8 @@ test('a live project card escapes its names and shows no per-part image, price o
   assert.match(card, /By A MakeItOurs maker · listed 2026-11-17 · about 3600 x 1800 x 2400 mm/);
   assert.match(card, /Show its 1 part/);
   const parts = partsHtml({ ...liveProject, parts: [livePart] });
-  assert.match(parts, /data-reference="MIO-aaaaaaaaaaaa-1234567"/);
+  // The app refuses the short code, so Copy link carries the full link.
+  assert.match(parts, /data-reference="makeitours:\/\/store\/x@y"[^>]*>Copy link</);
   assert.match(parts, /data-part="a{64}"/);
   assert.doesNotMatch(card + parts, /<img|<svg|\$\d|rating|★/i);
   assert.match(partsHtml({ ...liveProject, parts: [] }), /no parts listed/);

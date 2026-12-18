@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const statuses = ['not-yet-written', 'draft', 'needs-review', 'approved'];
+// Public pages use release terms only; working states stay inside the private edition.
+const statuses = {
+  public: ['pre-release', 'pilot', 'released'],
+  internal: ['not-yet-written', 'draft', 'needs-review', 'approved'],
+};
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const requiredText = (value, name) => {
   if (typeof value !== 'string' || !value.trim() || value.length > 2000) throw new Error(`Invalid ${name}`);
@@ -34,7 +38,7 @@ export function renderSite(root, audience, shared = false) {
     if (!doc || !slug.test(doc.id) || ['assets', 'share', 'index'].includes(doc.id) || seen.has(doc.id)) throw new Error('Invalid or duplicate document ID');
     seen.add(doc.id);
     requiredText(doc.title, 'title'); requiredText(doc.summary, 'summary'); requiredText(doc.version, 'version');
-    if (doc.audience !== audience || !statuses.includes(doc.status)) throw new Error('Invalid document audience/status');
+    if (doc.audience !== audience || !statuses[audience].includes(doc.status)) throw new Error('Invalid document audience/status');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(doc.updated) || new Date(doc.updated).toISOString().slice(0, 10) !== doc.updated) throw new Error('Invalid revision date');
     if (doc.planning && audience !== 'internal') throw new Error('Planning is private');
     if (doc.status === 'not-yet-written' && doc.source) throw new Error('Unwritten document has a source');
@@ -56,7 +60,7 @@ export function renderSite(root, audience, shared = false) {
   const pointer = step => step.pointer ? `<p class="pointer"><span class="pointer-arrow" aria-hidden="true">➜</span><span class="pointer-target"><span class="visually-hidden">Look for </span>${escape(step.pointer.lookFor)}</span><span class="pointer-where">${escape(step.pointer.where)}</span></p>` : '';
   const files = new Map();
   const rows = docs.map(doc => `<li class="card"><p class="label">${escape(doc.status.replaceAll('-', ' '))}</p><h2>${doc.source ? `<a href="${doc.id}/index.html">${escape(doc.title)}</a>` : escape(doc.title)}</h2><p>${escape(doc.summary)}</p></li>`).join('\n');
-  files.set('index.html', page('Documentation', `<p class="lede">${privateSite ? 'Product thinking, decisions, and launch preparation. Drafts and outstanding work remain visible.' : 'Understand the product, follow its workflow, and see verified release updates.'}</p><ul class="catalog">${rows}</ul>`));
+  files.set('index.html', page('Documentation', `<p class="lede">${privateSite ? 'Product thinking, decisions, and launch preparation. Drafts and outstanding work remain visible.' : 'Understand the product, follow its workflow, and see what each release includes.'}</p><ul class="catalog">${rows}</ul>`));
   for (const doc of docs.filter(d => d.source)) {
     let body = md.render(safeRead(root, `content/docs/${doc.source}`));
     if (doc.workflow) {

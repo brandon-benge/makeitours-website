@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { loadRoadmapIssues, selectRoadmapIssues } from '../assets/roadmap.js';
 
@@ -36,4 +37,14 @@ test('parked public work stays identifiable without being closed', () => {
   const [row] = selectRoadmapIssues([issue(15,['publish:roadmap','phase:later','type:feature','status:parked'])]);
   assert.equal(row.parked,true);
   assert.equal(row.state,'open');
+});
+
+test('the roadmap asks only for open tickets and lists no built features', async () => {
+  let asked;
+  await loadRoadmapIssues(async url => { asked = url; return { ok: true, json: async () => [] }; });
+  assert.match(asked, /state=open/);
+  const page = readFileSync(new URL('../roadmap.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /Built since|does today/);
+  assert.match(page, /very basic outline/);
+  assert.match(page, /docs\/release-notes\/index\.html/);
 });

@@ -3,19 +3,19 @@
   "steps": [
     {
       "title": "Describe your idea",
-      "description": "Explain the outcome you want and the constraints that matter."
+      "description": "Say what you want and the sizes that matter. Add a photo or sketch if it helps."
     },
     {
       "title": "Review the result",
-      "description": "Open the resulting model and inspect its dimensions and details."
+      "description": "Orbit, zoom and measure the 3D model, and hide parts to look inside."
     },
     {
       "title": "Refine the design",
-      "description": "Request a change, then review the updated result before proceeding."
+      "description": "Ask for the next change, then review the new version."
     },
     {
       "title": "Use your outputs",
-      "description": "Choose the available drawings and model exports appropriate for your next step."
+      "description": "Open Documents for drawings and STEP, IFC or GLB files. Have the design checked before you build."
     }
   ]
 }

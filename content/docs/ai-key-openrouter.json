@@ -26,8 +26,8 @@
     },
     {
       "title": "Paste it into MakeItOurs once",
-      "description": "Account Management, Default AI, Set Default AI…. Choose OpenRouter and paste the key. Every Bring Your Own Infra project you own uses it.",
-      "pointer": { "lookFor": "API key", "where": "Default AI in Account Management, with Provider set to OpenRouter" }
+      "description": "In Account Management, under AI for Bring Your Own Infra, choose Set Default AI…. Choose OpenRouter and paste the key. Every Bring Your Own Infra project you own uses it.",
+      "pointer": { "lookFor": "API key", "where": "Set Default AI… in Account Management, with Provider set to OpenRouter" }
     },
     {
       "title": "Pick a model and save",

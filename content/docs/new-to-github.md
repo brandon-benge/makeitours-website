@@ -2,7 +2,7 @@
 
 Bring Your Own Infra keeps your project in your own GitHub account. If you have never used GitHub, that's fine: you only need a free account and about ten minutes, and you never have to touch code or commands. MakeItOurs does the GitHub work for you after you connect.
 
-> **Rather skip all this? Hosted takes care of it for you.** No GitHub account and no AI key: sign in with Apple, choose a plan and start your project. Saved versions, builds and the AI are all included. [See what Hosted includes](https://bengesoftwarellc.com/makeitours-website/hosted.html).
+> **Rather skip all this? Hosted takes care of it for you.** No GitHub account and no AI key: sign in with Apple, choose Pro or an MPU pack, and start your project. Saved versions, builds and the AI are all included. [See what Hosted includes](https://bengesoftwarellc.com/makeitours-website/hosted.html).
 
 ## What GitHub is, and why Bring Your Own Infra uses it
 
@@ -10,7 +10,7 @@ Bring Your Own Infra keeps your project in your own GitHub account. If you have 
 
 - Every saved version of your design, so you can go back to any earlier one.
 - Your project in an account you own and control, not ours.
-- Builds that run in your own GitHub account when you send a request from your iPhone.
+- Builds that run in your own GitHub account when you send a request from your iPhone or iPad. On the Mac, each project can run its changes on that Mac or on GitHub.
 - A live site for your project, published by GitHub.
 
 **New projects are public by default, so a free GitHub account can have a live site.** Anyone can see a public project's files and its site, so don't put anything in it you want to keep to yourself. You can choose private instead when you create or publish a project, but a private project needs a paid GitHub plan for a live site. GitHub's [plans page](https://github.com/pricing) lists what each plan includes.
@@ -23,7 +23,7 @@ Prefer to watch? The [Bring Your Own Infra films](https://bengesoftwarellc.com/m
 
 1. **Create your account** at [github.com/signup](https://github.com/signup). Enter your email, a password and a username. Your username is public, so pick something you're happy for others to see.
 2. **Verify your email.** GitHub emails you a code. Type it into the sign-up page.
-3. **Turn on two-factor sign-in.** This protects your account if your password ever leaks. Open your profile picture, then **Settings**, then **Password and authentication**, and press **Enable two-factor authentication**. GitHub explains it in [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication). An authenticator app or a passkey both work.
+3. **Turn on two-factor sign-in.** This protects your account if your password ever leaks. Open your profile picture, then **Settings**, then **Password and authentication**, and press **Enable two-factor authentication**. GitHub explains it in [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication). Start with an authenticator app, or text messages where GitHub offers them. You can add a passkey afterwards.
 4. **Save your recovery codes somewhere private.** Press **Download** under *Save your recovery codes* and keep the file in a safe place, such as your password manager. They let you back in if you lose your phone. Never share them with anyone, including us. MakeItOurs support will never ask for them.
 5. **Connect GitHub in MakeItOurs.** Press **Connect GitHub**. The app shows a short one-time code and opens GitHub's device page. Type the code there and press **Authorize**.
 6. **Install the MakeItOurs App** on GitHub when MakeItOurs asks, or open [the MakeItOurs App page](https://github.com/apps/makeitours/installations/new) yourself. Choose your account.

@@ -25,7 +25,7 @@ export function selectRoadmapIssues(records) {
 export async function loadRoadmapIssues(fetcher = fetch) {
   const all = [];
   for (let page = 1; page <= 5; page++) {
-    const url = `https://api.github.com/repos/${repository}/issues?state=all&labels=publish%3Aroadmap&per_page=100&page=${page}`;
+    const url = `https://api.github.com/repos/${repository}/issues?state=open&labels=publish%3Aroadmap&per_page=100&page=${page}`;
     const response = await fetcher(url, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('GitHub is unavailable');
     const batch = await response.json();
@@ -47,23 +47,24 @@ if (typeof document !== 'undefined') {
     try {
       const issues = await loadRoadmapIssues();
       const groups = [
-        [item => item.state === 'open' && !item.parked && item.phase === 'phase:1', 'Current public work'],
-        [item => item.state === 'open' && item.parked, 'Parked public work'],
-        [item => item.state === 'open' && !item.parked && item.phase === 'phase:later', 'Other planned public work'],
-        [item => item.state === 'closed', 'Closed public records — not release announcements'],
+        [item => item.state === 'open' && !item.parked && item.phase === 'phase:1', 'Current work'],
+        [item => item.state === 'open' && item.parked, 'Parked'],
+        [item => item.state === 'open' && !item.parked && item.phase === 'phase:later', 'Planned for later'],
       ];
       results.replaceChildren();
+      if (!issues.some(item => item.state === 'open')) results.textContent = 'No open public tickets right now.';
       for (const [matches, heading] of groups) {
+        const matching = issues.filter(matches);
+        if (!matching.length) continue;
         const section = document.createElement('section');
         const title = document.createElement('h3'); title.textContent = heading; section.append(title);
         const list = document.createElement('ul'); list.className = 'roadmap-list';
-        for (const issue of issues.filter(matches)) {
+        for (const issue of matching) {
           const item = document.createElement('li');
           const link = document.createElement('a'); link.href = issue.url; link.textContent = issue.title; link.rel = 'noopener noreferrer';
-          const state = document.createElement('span'); state.className = 'muted'; state.textContent = ` · ${issue.state === 'closed' ? 'Closed' : 'Open'} ${issue.type === 'type:bug' ? 'bug' : 'feature request'}`;
+          const state = document.createElement('span'); state.className = 'muted'; state.textContent = issue.type === 'type:bug' ? ' · Bug' : ' · Feature request';
           item.append(link, state); list.append(item);
         }
-        if (!list.children.length) { const item = document.createElement('li'); item.textContent = 'No published items in this phase.'; list.append(item); }
         section.append(list); results.append(section);
       }
       status.textContent = `Updated ${new Date().toLocaleString()} from public GitHub Issues. These are plans, not shipped features or delivery dates.`;

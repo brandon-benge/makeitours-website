@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MakeItOurs Roadmap — what's next</title>
-<meta name="description" content="MakeItOurs priorities and possible future directions for building projects.">
+<meta name="description" content="What is being worked on and planned next for MakeItOurs. Features that are already available are in the release notes.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="assets/roadmap.js"></script>
@@ -33,28 +33,54 @@
     </section>
 
     <div class="card">
-      <strong>Available now</strong>
-      <p class="muted" style="margin: 8px 0 0;">MakeItOurs is on the App Store for <a href="https://apps.apple.com/app/id6829870836">iPhone and iPad</a> and <a href="https://apps.apple.com/app/id6803645226">Mac</a>. The work below is planned, not shipped features or delivery dates. See <a href="docs/release-notes/index.html">release notes</a> for verified releases.</p>
+      <strong>This page is only about what's next</strong>
+      <p class="muted" style="margin: 8px 0 0;">MakeItOurs 1.0 is on the App Store for <a href="https://apps.apple.com/app/id6829870836">iPhone and iPad</a> and <a href="https://apps.apple.com/app/id6803645226">Mac</a>. Everything it already does is in the <a href="docs/release-notes/index.html">release notes</a>. The items below are plans, not shipped features, and none of them has a promised date.</p>
     </div>
 
-    <h2>What MakeItOurs does today</h2>
-    <p>The current foundation includes native apps for iPhone, iPad and Mac, hosted builds, a bring-your-own-GitHub path, a local Mac path, Git-versioned project source, and checks on generated models and files. Building exports include drawings, IFC and volume-based quantities. A checked model is not a structural approval, building-code approval, permit set or materials shopping list.</p>
-
 <!-- reviewed-pilot-work:start -->
-<h2>Current work</h2>
-<section aria-label="Reviewed ticket register"><p><strong>Reviewed 2026-12-17.</strong> This is a reviewed snapshot, not a live feed. Plans are not shipped features or release promises. GitHub remains the current work record; this register is refreshed through reviewed publication.</p><h2>Checks still to finish</h2><ul class="roadmap-list"><li><strong>First-time sign-up check</strong><p>One end-to-end check by a brand-new account: sign in, subscribe in the App Store test environment and create a hosted project, with no help from us.</p></li><li><strong>Output check</strong><p>One slab and one footing on the paths customers use: dimensions and volumes match expected values, and the exports open in an outside tool.</p></li></ul><h2>Built since November 4</h2><p>The release notes say what each App Store version contains.</p><ul class="roadmap-list"><li><a href="https://github.com/brandon-benge/makeitours-website/issues/11">Project visibility controls</a> and <a href="https://github.com/brandon-benge/makeitours-website/issues/12">collaborator editing</a> for shared projects</li><li><a href="https://github.com/brandon-benge/makeitours-website/issues/3">Mentioning project elements with @ in chat</a></li><li>Tap a part's name in its Properties to tag it in your message where your cursor is, on the Mac and iPhone</li><li><a href="https://github.com/brandon-benge/makeitours-website/issues/6">Full materials inventories</a></li><li>Hosted plans with a subscription or pay-as-you-go processing packs, and a usage balance in the app</li><li>A Problems page in the app for reporting a problem and following up on it</li><li>A clear keep time for each kind of data, listed on the <a href="privacy.html">privacy page</a></li><li>Hosted asks your permission before sending your requests and project content to <a href="privacy.html#ai-processing">outside AI services</a>, and you can change that choice in your account settings</li><li>Hosted photo requests ask you to rate the first build from 1 to 10, then keep your comments with the photo until you tap Finished</li><li>A time on every chat message and assistant reply, on the Mac and iPhone</li><li>The Mac and iPhone apps open on a landing page with Hosted and GitHub status, a Continue button for your last project, and your projects loading in the background</li><li>People on a shared Hosted project, viewers included, can message each other in the project chat without asking the assistant</li><li>Hosted can turn a chosen view of your project into one realistic picture, paid from the requester's own processing balance</li><li>Add a framed view of your model to a message, with an optional caption, so the assistant changes the part you framed: on Hosted and on your own setup</li><li>The Captured view sheet lists what you can do with a view (add it to your message, get drawings and files, create a realistic image, save the picture), each on its own screen.</li><li>Plan first on Hosted: talk a change through with the assistant, adjust the plan by replying, then submit it to build in one step</li><li>Scheduled backups of every Hosted project's data and version history, with a lost project restored from a backup point end to end on staging</li><li>Drag the iPhone chat panel to any height, up to the full screen</li><li>On your own setup, save one AI key and model for every project, with a different key for any project that needs one, on the Mac and iPhone</li></ul><h2>After launch</h2><p>Still to come, with no date: checking backups and restore in production, and confirming Delete Account on the released app.</p><h2>Time-sensitive operations</h2><p>None. The diagnostics migration ahead of the December 1, 2026 pricing change is complete.</p><h2>Parked — revisit deliberately</h2><p>None. The request-speed work is closed, and the device and export campaign was replaced by a smaller check before pilot.</p></section>
+    <h2>Working on now</h2>
+    <h3 id="materials">Materials</h3>
+    <p>The materials inventory in 1.0 is a very basic outline of the materials in a design. It is not enterprise grade, and it shouldn't be used on its own to price, order or buy anything. More work is being done here.</p>
+    <p>What it doesn't do today:</p>
+    <ul class="roadmap-list">
+      <li>Fill in details the design doesn't state, such as a grade or the contents of a prehung door. They are marked unresolved.</li>
+      <li>Allow for waste, or round up to the lengths and sheet sizes stores sell.</li>
+      <li>Give prices or suppliers, or make a shopping list or a purchase order.</li>
+      <li><a href="https://github.com/brandon-benge/makeitours-website/issues/2">Show what was kept and what was removed</a> after you cut a design down.</li>
+    </ul>
+
+    <h3>MakeItOurs Store in 3D</h3>
+    <p>Look around a shared project in 3D, untick what you don't want, and add a whole section, such as a pool with everything in it, to your own Hosted project. The Store in 1.0 is a list of parts, added one at a time.</p>
+
+    <h3>Checks on the live service</h3>
+    <ul class="roadmap-list">
+      <li>Confirm that Hosted backups and restore work on the live service. The restore check so far ran on our test service.</li>
+      <li>Confirm Delete Account from start to finish on the released app.</li>
+      <li>Check a slab and a footing against expected dimensions and volumes, and open the exports in an outside tool.</li>
+    </ul>
+
+    <h2>Planned for later</h2>
+    <ul class="roadmap-list">
+      <li><strong><a href="https://github.com/brandon-benge/makeitours-website/issues/9">A clearer 3D viewer</a></strong><p>Models that are easier to read, with materials that look more like the real thing.</p></li>
+      <li><strong><a href="https://github.com/brandon-benge/makeitours-website/issues/10">Coordinated drawing sets</a></strong><p>Drawings that belong together for one chosen permit scope. Today's drawings are design aids, not a permit set.</p></li>
+      <li><strong><a href="https://github.com/brandon-benge/makeitours-website/issues/8">Building-rule checks that cite their source</a></strong><p>For supported jobs, show which published rule a check comes from and where it applies.</p></li>
+      <li><strong><a href="https://github.com/brandon-benge/makeitours-website/issues/13">Comments on a version or a part</a></strong><p>Discuss a specific version or part without starting a change.</p></li>
+      <li><strong><a href="https://github.com/brandon-benge/makeitours-website/issues/14">Project discovery and a creator community</a></strong><p>Choose to share projects for others to find and follow.</p></li>
+    </ul>
+
+    <h2>Not planned</h2>
+    <p>MakeItOurs isn't aimed at sculpted shapes, tight-tolerance mechanisms, appearance-led consumer products, or pipe, duct and wiring layouts.</p>
+    <p class="muted">Reviewed 2026-12-18.</p>
 <!-- reviewed-pilot-work:end -->
-    <h2>Live public issue status</h2>
-    <p>The reviewed priorities above include work whose detailed tickets are private. This separate live list contains only reviewed public issues. GitHub labels identify current, parked and other work; closed records remain visible as history. Neither list promises a release date.</p>
+
+    <h2>Open public tickets</h2>
+    <p>This list loads from GitHub when you open the page and shows only tickets that are still open. Some work is tracked privately and appears only above.</p>
     <section id="roadmap-issues" aria-live="polite">
-      <p id="roadmap-status" role="status">Loading published roadmap issues…</p>
+      <p id="roadmap-status" role="status">Loading open tickets…</p>
       <button type="button" id="roadmap-refresh">Refresh</button>
       <div id="roadmap-results"></div>
-      <noscript><p>JavaScript is needed for this live list. <a href="https://github.com/brandon-benge/makeitours-website/issues?q=label%3Apublish%3Aroadmap">Browse the published issues on GitHub</a>.</p></noscript>
+      <noscript><p>JavaScript is needed for this live list. <a href="https://github.com/brandon-benge/makeitours-website/issues?q=is%3Aopen+label%3Apublish%3Aroadmap">Browse the open tickets on GitHub</a>.</p></noscript>
     </section>
-
-    <h2>Further exploration</h2>
-    <p>The current product is not aimed at sculpted shapes, tight-tolerance mechanisms, appearance-led consumer products, or pipe, duct and wiring layouts. Unscheduled ideas and their discussion belong in <a href="https://github.com/brandon-benge/makeitours-website/issues">GitHub Issues</a>.</p>
 
     <div class="card">
       <strong>Help shape the roadmap</strong>

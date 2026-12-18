@@ -101,7 +101,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MakeItOurs Store${live ? '' : ' — preview'}</title>
-<meta name="description" content="${live ? 'The MakeItOurs Store' : 'A preview of the MakeItOurs Store'}: browse shared Hosted projects and the parts inside them, copy a part's reference, and add it to your own project in the app.">
+<meta name="description" content="${live ? 'The MakeItOurs Store' : 'A preview of the MakeItOurs Store'}: browse shared Hosted projects and the parts inside them, copy a part's link, and add it to your own project in the app.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="assets/store.js"></script>
@@ -112,7 +112,7 @@ const html = `<!doctype html>
 <main><div class="wrap">
 ${live ? '  <h1>MakeItOurs Store</h1>' : `  <h1>MakeItOurs Store <span class="store-label">Preview</span></h1>
   <div class="card"><strong>Coming soon to Hosted.</strong><p class="muted" style="margin: 8px 0 0;">This page previews the store with sample projects. Listings, references and the app flow below are not live yet.</p></div>`}
-  <p>Hosted projects that share their designs appear here. Browse a whole project, pick one of its parts (a swing set, a chair, a planter box) and copy its reference. In the MakeItOurs app, paste the reference, choose one of your Hosted projects, and Sawyer asks where and how it should fit before the part is built into your design.</p>
+  <p>Hosted projects that share their designs appear here. Browse a whole project, pick one of its parts (a swing set, a chair, a planter box) and copy its link. In the MakeItOurs app, paste the link, choose one of your Hosted projects, and Sawyer asks where and how it should fit before the part is built into your design.</p>
   <ul>
     <li><strong>Anyone can browse.</strong> You don't need the app or an account to look.</li>
     <li><strong>Adding a part needs Hosted</strong> with MPUs in your balance. It runs as a normal Hosted change. Bring Your Own Infra projects can't add store parts.</li>
@@ -129,14 +129,14 @@ ${live ? '  <h1>MakeItOurs Store</h1>' : `  <h1>MakeItOurs Store <span class="st
 ${live ? liveList : previewList}  <p class="muted" id="store-toast" role="status" aria-live="polite"></p>
 ${live ? reportDialog : ''}
   <h2 id="in-the-app">Adding a part in the app${live ? '' : ' <span class="store-label">Mockup</span>'}</h2>
-  <p>How a copied reference becomes part of your design.${live ? '' : ' These screens are a mockup of the app flow, which is still being built.'}</p>
+  <p>How a copied link becomes part of your design.${live ? '' : ' These screens are a mockup of the app flow, which is still being built.'}</p>
   <ol class="store-flow">
     <li class="card">
       <span class="step-num">1</span>
-      <h3>Paste the reference</h3>
+      <h3>Paste the link</h3>
       <div class="mock-window" aria-hidden="true">
         <div class="mock-title">Use a Store Part</div>
-        <div class="mock-field">MIO-3f9a1c07d2be-8c41e2a</div>
+        <div class="mock-field">makeitours://store/3f9a1c07d2be…</div>
         <div class="mock-row"><strong>Swing set</strong><span>from Backyard Play Area</span></div>
         <div class="mock-tags">A-frame leg · Beam · Swing seat · Cedar</div>
       </div>
