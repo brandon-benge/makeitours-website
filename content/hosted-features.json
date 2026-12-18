@@ -130,7 +130,7 @@
       "explanation": {
         "gain": "Say east or west in a request and Sawyer changes the side you mean.",
         "howTo": "Open the model, tap Compass, then drag the red N on the dial to where north is.",
-        "vsByoi": "BYOI keeps north on your device and tells your own AI. Hosted shares one north with everyone on the project, and Sawyer uses it at every step.",
+        "vsByoi": "BYOI saves north with your project on the Mac, or on your iPhone, and tells your own AI. Hosted shares one north with everyone on the project, and Sawyer uses it at every step.",
         "availability": "Included with Hosted on Mac and iPhone.",
         "limits": "Owners and editors can move north; viewers see it. If north isn't set, Sawyer asks which side you mean."
       },
