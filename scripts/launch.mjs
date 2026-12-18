@@ -17,7 +17,7 @@ export const readLaunch = (file = process.env.LAUNCH_FILE || join(root, 'content
 
 export const validLaunch = launch => {
   if (!states.includes(launch?.state)) throw new Error(`content/launch.json: state must be one of ${states.join(', ')}`);
-  // 2026-12-17: the iPhone and Mac apps are separate App Store listings, so launched needs both.
+  // 2026-12-17: iPhone and iPad share one App Store listing and the Mac has its own, so launched needs both.
   if (launch.state === 'launched') {
     for (const device of ['iphone', 'mac']) {
       if (!/^https:\/\/apps\.apple\.com\/[\w/.-]+$/.test(launch.appStoreUrls?.[device] ?? '')) {
@@ -35,12 +35,12 @@ export const launchCopy = ({ state, appStoreUrls }) => {
   const iphone = pre ? '' : attr(appStoreUrls.iphone);
   const mac = pre ? '' : attr(appStoreUrls.mac);
   // One Download on the App Store pair, used wherever a page offers the apps.
-  const downloads = pre ? '' : `<p class="app-store-links"><a class="btn secondary" href="${iphone}">Download on the App Store for iPhone</a> <a class="btn secondary" href="${mac}">Download on the App Store for Mac</a></p>`;
+  const downloads = pre ? '' : `<p class="app-store-links"><a class="btn secondary" href="${iphone}">Download on the App Store for iPhone and iPad</a> <a class="btn secondary" href="${mac}">Download on the App Store for Mac</a></p>`;
   const blocks = {
     // index.html
     'meta': pre
       ? '<meta name="description" content="MakeItOurs is developing a way to turn building and making ideas, from decks to mechanical parts, into checked, owned 3D models and drawings. Currently in staging testing.">'
-      : '<meta name="description" content="MakeItOurs turns building and making ideas, from decks to mechanical parts, into checked, owned 3D models and drawings, on Mac and iPhone.">',
+      : '<meta name="description" content="MakeItOurs turns building and making ideas, from decks to mechanical parts, into checked, owned 3D models and drawings, on iPhone, iPad and Mac.">',
     'hero-status': pre
       ? ` The staging build produces checked geometry,
         drawings and export files from versioned project source. It is still
@@ -83,9 +83,10 @@ export const launchCopy = ({ state, appStoreUrls }) => {
     </div>
 
     ` : `
-    <h2>Mac and iPhone</h2>
+    <h2>iPhone, iPad and Mac</h2>
     <p>
-      MakeItOurs runs on Mac and iPhone. Each has its own App Store page.
+      MakeItOurs runs on iPhone, iPad and Mac. iPhone and iPad share one App
+      Store page; the Mac has its own.
     </p>
     ${downloads}
 
@@ -93,13 +94,13 @@ export const launchCopy = ({ state, appStoreUrls }) => {
     // getting-started.html
     'availability': pre
       ? '<div class="card" id="availability"><strong>Not open to the public yet.</strong><p class="muted" style="margin: 8px 0 0;">MakeItOurs is in pre-launch testing on staging with the owner and invited testers. There is no public sign-up, purchase or App Store release yet, and no launch date. The steps on this page describe how it will work once it opens. Follow the <a href="roadmap.html">roadmap</a> and <a href="docs/release-notes/index.html">release notes</a> for updates, and see <a href="#today">what you can do today</a>.</p></div>'
-      : `<div class="card" id="availability"><strong>Available on the App Store.</strong><p class="muted" style="margin: 8px 0 0;">Get MakeItOurs for <a href="${iphone}">iPhone</a> and <a href="${mac}">Mac</a> from the App Store, then follow the steps below. The <a href="docs/release-notes/index.html">release notes</a> list what changed in each version.</p>${downloads}</div>`,
+      : `<div class="card" id="availability"><strong>Available on the App Store.</strong><p class="muted" style="margin: 8px 0 0;">Get MakeItOurs for <a href="${iphone}">iPhone and iPad</a> and <a href="${mac}">Mac</a> from the App Store, then follow the steps below. The <a href="docs/release-notes/index.html">release notes</a> list what changed in each version.</p>${downloads}</div>`,
     'steps-note': pre
       ? "These are the customer steps for when Hosted opens. They can't be followed yet."
       : 'Follow these steps for your first Hosted project.',
     'get-app': pre
       ? 'Install MakeItOurs on your Mac or iPhone.'
-      : `Install MakeItOurs from the App Store on your <a href="${iphone}">iPhone</a> or <a href="${mac}">Mac</a>.`,
+      : `Install MakeItOurs from the App Store on your <a href="${iphone}">iPhone or iPad</a>, or your <a href="${mac}">Mac</a>.`,
     'today': pre ? `
   <h2 id="today">What you can do today</h2>
   <ul>

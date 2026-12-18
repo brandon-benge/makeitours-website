@@ -8,7 +8,7 @@
       "audience": "public",
       "status": "needs-review",
       "updated": "2026-11-11",
-      "version": "Staging pilot",
+      "version": "MakeItOurs 1.0",
       "source": "new-to-github.md",
       "workflow": "new-to-github.json"
     },
@@ -19,7 +19,7 @@
       "audience": "public",
       "status": "needs-review",
       "updated": "2026-12-17",
-      "version": "Staging pilot",
+      "version": "MakeItOurs 1.0",
       "source": "ai-key-openrouter.md",
       "workflow": "ai-key-openrouter.json"
     },
@@ -30,7 +30,7 @@
       "audience": "public",
       "status": "needs-review",
       "updated": "2026-11-11",
-      "version": "Staging pilot",
+      "version": "MakeItOurs 1.0",
       "source": "materials-inventory.md",
       "workflow": "materials-inventory.json"
     },
@@ -41,7 +41,7 @@
       "audience": "public",
       "status": "needs-review",
       "updated": "2026-10-12",
-      "version": "V1 planning",
+      "version": "MakeItOurs 1.0",
       "source": "product-workflow.md",
       "workflow": "product-workflow.json"
     },
@@ -52,7 +52,7 @@
       "audience": "public",
       "status": "draft",
       "updated": "2026-10-12",
-      "version": "V1 planning",
+      "version": "MakeItOurs 1.0",
       "source": "release-notes.md"
     }
   ]
