@@ -23,6 +23,8 @@ These are the whole setup. The illustrated walkthrough at the end of this page s
 
 **One project needs a different key?** Give just that project its own: on the Mac, open the project's menu and choose **AI Settings…**; on iPhone, open the project's menu and choose **Set Up Remote AI**. Paste the key, press **Fetch Models**, choose a model, then press **Save** (Mac) or **Save Selection** (iPhone). That project keeps its own key; the others keep using the default.
 
+**Where do changes run?** On the Mac, a project's **AI Settings…** also has **Runs on**: **This Mac** uses the key on your Mac, and **GitHub** runs the change in your repository's GitHub Actions, so the project's key and model are copied to that repository as GitHub secrets. Requests from iPhone always run on GitHub.
+
 ## Changing or replacing your key
 
 You can change your key at any time, for example if it reaches its limit or you think someone else has seen it.
