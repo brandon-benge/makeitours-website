@@ -61,6 +61,34 @@
       }
     },
     {
+      "id": "notifications",
+      "title": "Know when Sawyer replies",
+      "status": "available",
+      "banner": true,
+      "gate": "reply_notifications",
+      "byoi": {
+        "headline": "Know when Sawyer replies.",
+        "body": "On Hosted, your iPhone and Mac tell you when Sawyer has a question or your change is live."
+      },
+      "hosted": {
+        "headline": "Know when Sawyer replies.",
+        "body": "Get a notification when Sawyer has a question or your change is live."
+      },
+      "explanation": {
+        "gain": "You don't have to keep the app open while a change runs. Your iPhone and Mac tell you when Sawyer needs you or the change is done.",
+        "howTo": "Allow notifications when the app asks after your first change. Turn them off or on for each device in Account, under Privacy. Click or tap a notification to open its project.",
+        "vsByoi": "BYOI runs on your own GitHub, so you follow the run there. Hosted tells you on every device you're signed in to.",
+        "availability": "Included with Hosted on Mac and iPhone.",
+        "limits": "A notification shows only the project name and a short phrase, such as \"Sawyer has a question\", never what you or Sawyer wrote. Delivery depends on Apple and your device's settings."
+      },
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-reply-notifications/01b0f9f1d3a2.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-reply-notifications/01b0f9f1d3a2.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-reply-notifications/01b0f9f1d3a2.vtt",
+        "seconds": 15.5
+      }
+    },
+    {
       "id": "perspective",
       "title": "Your perspective",
       "status": "available",
