@@ -133,6 +133,15 @@
       }
     },
     {
+      "title": "Choose where changes run",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-runs-on/ed708511defe.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-runs-on/ed708511defe.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-runs-on/ed708511defe.vtt",
+        "seconds": 14.2
+      }
+    },
+    {
       "title": "Materials inventory in every build",
       "film": {
         "video": "https://films.bengesoftwarellc.com/v1/b-materials-inventory/ad0aa5d3111c.mp4",
@@ -147,6 +156,15 @@
         "video": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.mp4",
         "poster": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.jpg",
         "captions": "https://films.bengesoftwarellc.com/v1/snapshots-byoi/3c4fd6a76fd2.vtt",
+        "seconds": 17.5
+      }
+    },
+    {
+      "title": "Point north with the compass",
+      "film": {
+        "video": "https://films.bengesoftwarellc.com/v1/f-compass-byoi/6920e0266251.mp4",
+        "poster": "https://films.bengesoftwarellc.com/v1/f-compass-byoi/6920e0266251.jpg",
+        "captions": "https://films.bengesoftwarellc.com/v1/f-compass-byoi/6920e0266251.vtt",
         "seconds": 17.5
       }
     }

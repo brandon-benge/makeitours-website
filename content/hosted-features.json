@@ -714,9 +714,9 @@
   ],
   "overviews": {
     "hosted": {
-      "video": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.mp4",
-      "poster": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.jpg",
-      "captions": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/547486258902.vtt",
+      "video": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/39766c5c44dd.mp4",
+      "poster": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/39766c5c44dd.jpg",
+      "captions": "https://films.bengesoftwarellc.com/v1/hosted-overview-journey/39766c5c44dd.vtt",
       "seconds": 97.5
     },
     "byoi": {
@@ -724,6 +724,18 @@
       "poster": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.jpg",
       "captions": "https://films.bengesoftwarellc.com/v1/byoi-get-started/584f72251443.vtt",
       "seconds": 60.0
+    },
+    "ad": {
+      "video": "https://films.bengesoftwarellc.com/v1/ad-202/31801b428038.mp4",
+      "poster": "https://films.bengesoftwarellc.com/v1/ad-202/31801b428038.jpg",
+      "captions": null,
+      "seconds": 30.0
+    },
+    "mechanical": {
+      "video": "https://films.bengesoftwarellc.com/v1/j-mechanical/8a9a0456f2b2.mp4",
+      "poster": "https://films.bengesoftwarellc.com/v1/j-mechanical/8a9a0456f2b2.jpg",
+      "captions": "https://films.bengesoftwarellc.com/v1/j-mechanical/8a9a0456f2b2.vtt",
+      "seconds": 8.5
     }
   }
 }
